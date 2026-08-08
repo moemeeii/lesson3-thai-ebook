@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 3: Feeling & Occupation | Interactive Animated E-Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-warm">
+
+  <!-- TOP HEADER / APP BAR -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="tocBtn" class="icon-btn" title="Table of Contents">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        <span>Contents</span>
+      </button>
+      <div class="book-title-tag">
+        <span class="badge">Lesson 3</span>
+        <span class="book-title-text">Feeling &amp; Occupation</span>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="page-indicator">
+        <button id="prevPageTop" class="mini-nav-btn" title="Previous Page">❮</button>
+        <span id="pageCounter">Page 1 of 16</span>
+        <button id="nextPageTop" class="mini-nav-btn" title="Next Page">❯</button>
+      </div>
+      <div class="view-mode-selector">
+        <button class="mode-btn active" data-mode="flip" title="3D Flipbook Mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          Flipbook
+        </button>
+        <button class="mode-btn" data-mode="slide" title="Slide Presentation Mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          Slide
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- VOICE RECORDING STUDIO BUTTON -->
+      <button id="voiceStudioBtn" class="icon-btn action-record" title="Record Your Own Voice for Words & Dialogues">
+        <span class="rec-dot"></span>
+        <span class="btn-text">🎙️ Voice Studio</span>
+      </button>
+
+      <button id="soundFxBtn" class="icon-btn" title="Toggle Sound FX (Page Rustle & Clicks)">
+        <span id="soundFxIcon">🔊</span>
+      </button>
+      <button id="audioSpeechBtn" class="icon-btn action-speech" title="Read Active Page Aloud">
+        <span id="audioSpeechIcon">🗣️</span>
+        <span class="btn-text">Read Page</span>
+      </button>
+      <div class="theme-dropdown">
+        <button id="themeToggle" class="icon-btn" title="Reader Themes">🎨</button>
+        <div class="theme-menu" id="themeMenu">
+          <div class="theme-opt" data-theme="warm">📜 Warm Paper</div>
+          <div class="theme-opt" data-theme="light">☀️ Clean White</div>
+          <div class="theme-opt" data-theme="sepia">☕ Classic Sepia</div>
+          <div class="theme-opt" data-theme="dark">🌙 Dark Slate</div>
+        </div>
+      </div>
+      <button id="bookmarkBtn" class="icon-btn" title="Bookmark This Page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+      </button>
+      <button id="fullscreenBtn" class="icon-btn" title="Fullscreen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <div class="reading-progress-track">
+    <div class="reading-progress-bar" id="progressBar" style="width: 6.25%;"></div>
+  </div>
+
+  <!-- MAIN BOOK STAGE -->
+  <main class="stage-container" id="stageContainer">
+    
+    <!-- LEFT NAVIGATION TRIGGER ARROW -->
+    <button id="prevBtn" class="nav-arrow left" aria-label="Previous Page" title="Previous (Left Arrow Key)">
+      <div class="arrow-circle">❮</div>
+    </button>
+
+    <!-- 3D BOOK WRAPPER -->
+    <div class="book-viewport" id="bookViewport">
+      <div class="book-wrapper" id="bookWrapper">
+        
+        <!-- PAGE 1: COVER -->
+        <article class="page-card cover-page" id="page-1" data-page="1">
+          <div class="page-content page-cover-content">
+            <div class="cover-accent-bar"></div>
+            <div class="cover-badge">THAI LANGUAGE COURSE</div>
+            <h1 class="cover-title">Lesson 3<br><span class="highlight-text">Feeling &amp; Occupation</span></h1>
+            <div class="cover-subtitle">
+              Interactive Multi-Media Edition • Custom Voice Recording Enabled
+            </div>
+            
+            <div class="cover-illustration">
+              <div class="cover-chip-group">
+                <span class="cover-chip feeling">😃 รู้สึก (Feelings)</span>
+                <span class="cover-chip occupation">💼 อาชีพ (Occupations)</span>
+                <span class="cover-chip grammar">❓ เป็นยังไง / ทำไม</span>
+                <span class="cover-chip dialogue">💬 บทสนทนา (Dialogues)</span>
+              </div>
+            </div>
+
+            <!-- Voice customization notice banner -->
+            <div class="voice-banner-tag" onclick="openVoiceStudio('Lesson 3 Feeling and Occupation')">
+              <span class="vb-icon">🎙️</span>
+              <span><strong>New:</strong> You can record your own voice for any word or phrase in this book!</span>
+              <button class="vb-btn">Try Voice Studio</button>
+            </div>
+
+            <div class="cover-footer">
+              <button class="start-read-btn" id="startReadBtn">
+                <span>Start Learning</span>
+                <span class="btn-arrow">➔</span>
+              </button>
+              <div class="keyboard-hint">💡 Tip: Use <kbd>←</kbd> and <kbd>→</kbd> arrow keys to turn pages</div>
+            </div>
+          </div>
+          <div class="page-number-tag">Page 1</div>
+        </article>
+
+        <!-- PAGE 2: FEELINGS VOCABULARY -->
+        <article class="page-card" id="page-2" data-page="2">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Vocabulary</span>
+              <h2 class="page-title">Feelings &amp; Emotions</h2>
+            </div>
+            <div class="header-action-group">
+              <button class="sound-all-btn" onclick="playPageVocabulary(['Angry: Gròot', 'Bored: Bùea', 'Happy: mee kwam-sùk', 'Stress: Khrîat', 'Excited: dteùun-dtên', 'Sad: sĭa-jai', 'Scared: glua', 'sleepy: ngûang', 'Surprised: dtok-jai', 'Tired: nùea'])" title="Pronounce all words">🔊 Listen All</button>
+            </div>
+          </div>
+
+          <div class="page-content">
+            <p class="section-desc">Click any card to hear pronunciation. Click <strong>🎙️</strong> to record your own voice for that emotion!</p>
+            
+            <div class="emotions-grid">
+              <!-- Angry -->
+              <div class="emotion-card" data-key="Angry_Groot" onclick="playAudioOrTTS('Angry_Groot', 'โกรธ', 'Gròot - Angry')">
+                <div class="emotion-avatar angry">😡</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">Angry</div>
+                  <div class="emotion-th-trans">(Gròot)</div>
+                  <div class="emotion-th-script">โกรธ</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Angry_Groot', 'โกรธ (Gròot - Angry)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Bored -->
+              <div class="emotion-card" data-key="Bored_Buea" onclick="playAudioOrTTS('Bored_Buea', 'เบื่อ', 'Bùea - Bored')">
+                <div class="emotion-avatar bored">😒</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">Bored</div>
+                  <div class="emotion-th-trans">(Bùea)</div>
+                  <div class="emotion-th-script">เบื่อ</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Bored_Buea', 'เบื่อ (Bùea - Bored)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Happy -->
+              <div class="emotion-card" data-key="Happy_mee_kwam_suk" onclick="playAudioOrTTS('Happy_mee_kwam_suk', 'มีความสุข', 'mee kwam-sùk - Happy')">
+                <div class="emotion-avatar happy">😄</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">Happy</div>
+                  <div class="emotion-th-trans">(mee kwam-sùk)</div>
+                  <div class="emotion-th-script">มีความสุข</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Happy_mee_kwam_suk', 'มีความสุข (mee kwam-sùk - Happy)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Stress -->
+              <div class="emotion-card" data-key="Stress_Khriat" onclick="playAudioOrTTS('Stress_Khriat', 'เครียด', 'Khrîat - Stress')">
+                <div class="emotion-avatar stress">😫</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">Stress</div>
+                  <div class="emotion-th-trans">(Khrîat)</div>
+                  <div class="emotion-th-script">เครียด</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Stress_Khriat', 'เครียด (Khrîat - Stress)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Excited -->
+              <div class="emotion-card" data-key="Excited_dteuun_dten" onclick="playAudioOrTTS('Excited_dteuun_dten', 'ตื่นเต้น', 'dteùun-dtên - Excited')">
+                <div class="emotion-avatar excited">🤩</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">Excited</div>
+                  <div class="emotion-th-trans">(dteùun-dtên)</div>
+                  <div class="emotion-th-script">ตื่นเต้น</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Excited_dteuun_dten', 'ตื่นเต้น (dteùun-dtên - Excited)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Sad -->
+              <div class="emotion-card" data-key="Sad_sia_jai" onclick="playAudioOrTTS('Sad_sia_jai', 'เสียใจ', 'sĭa-jai - Sad')">
+                <div class="emotion-avatar sad">😢</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">Sad</div>
+                  <div class="emotion-th-trans">(sĭa-jai)</div>
+                  <div class="emotion-th-script">เสียใจ</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Sad_sia_jai', 'เสียใจ (sĭa-jai - Sad)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Scared -->
+              <div class="emotion-card" data-key="Scared_glua" onclick="playAudioOrTTS('Scared_glua', 'กลัว', 'glua - Scared')">
+                <div class="emotion-avatar scared">😨</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">Scared</div>
+                  <div class="emotion-th-trans">(glua)</div>
+                  <div class="emotion-th-script">กลัว</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Scared_glua', 'กลัว (glua - Scared)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Sleepy -->
+              <div class="emotion-card" data-key="Sleepy_nguang" onclick="playAudioOrTTS('Sleepy_nguang', 'ง่วง', 'ngûang - Sleepy')">
+                <div class="emotion-avatar sleepy">🥱</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">sleepy</div>
+                  <div class="emotion-th-trans">(ngûang)</div>
+                  <div class="emotion-th-script">ง่วง</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Sleepy_nguang', 'ง่วง (ngûang - Sleepy)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Surprised -->
+              <div class="emotion-card" data-key="Surprised_dtok_jai" onclick="playAudioOrTTS('Surprised_dtok_jai', 'ตกใจ', 'dtok-jai - Surprised')">
+                <div class="emotion-avatar surprised">😲</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">Surprised</div>
+                  <div class="emotion-th-trans">(dtok-jai)</div>
+                  <div class="emotion-th-script">ตกใจ</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Surprised_dtok_jai', 'ตกใจ (dtok-jai - Surprised)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Tired -->
+              <div class="emotion-card" data-key="Tired_nuea" onclick="playAudioOrTTS('Tired_nuea', 'เหนื่อย', 'nùea - Tired')">
+                <div class="emotion-avatar tired">😮‍💨</div>
+                <div class="emotion-body">
+                  <div class="emotion-en">Tired</div>
+                  <div class="emotion-th-trans">(nùea)</div>
+                  <div class="emotion-th-script">เหนื่อย</div>
+                </div>
+                <div class="card-btn-strip">
+                  <button class="speak-mini-btn" title="Pronounce">🔊</button>
+                  <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('Tired_nuea', 'เหนื่อย (nùea - Tired)')">🎙️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-number-tag">Page 2</div>
+        </article>
+
+        <!-- PAGE 3: VOCABULARY PART 1 -->
+        <article class="page-card" id="page-3" data-page="3">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Vocabulary</span>
+              <h2 class="page-title">Vocabulary Part 1</h2>
+            </div>
+          </div>
+
+          <div class="page-content">
+            <div class="vocab-table-card">
+              <ul class="vocab-list">
+                <li class="vocab-item" data-key="v_bpen_yang_ngai" onclick="playAudioOrTTS('v_bpen_yang_ngai', 'เป็นยังไง', 'bpen yang-ngai')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">bpen yang-ngai ?</span>
+                    <span class="v-script">(เป็นยังไง)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">How was ……..</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn" title="Listen">🔊</button>
+                    <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('v_bpen_yang_ngai', 'bpen yang-ngai ? (เป็นยังไง)')">🎙️</button>
+                  </div>
+                </li>
+
+                <li class="vocab-subitem" data-key="v_bpen_yang_ngai_baang" onclick="playAudioOrTTS('v_bpen_yang_ngai_baang', 'เป็นยังไงบ้าง', 'Bpen yang-ngai bâang')">
+                  <div class="v-thai-col">
+                    <span class="v-bullet">•</span>
+                    <span class="v-trans">Bpen yang - ngai bâang?</span>
+                    <span class="v-script">(เป็นยังไงบ้าง)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">How is/was everything?</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn" title="Listen">🔊</button>
+                    <button class="rec-mini-btn" title="Record My Voice" onclick="event.stopPropagation(); openVoiceStudio('v_bpen_yang_ngai_baang', 'Bpen yang - ngai bâang? (เป็นยังไงบ้าง)')">🎙️</button>
+                  </div>
+                </li>
+
+                <li class="vocab-item" data-key="v_roo_suk" onclick="playAudioOrTTS('v_roo_suk', 'รู้สึก', 'rôo-sùk')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">rôo-sùk</span>
+                    <span class="v-script">(รู้สึก)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">to feel</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('v_roo_suk', 'rôo-sùk (รู้สึก)')">🎙️</button>
+                  </div>
+                </li>
+
+                <li class="vocab-item" data-key="v_nid_noi" onclick="playAudioOrTTS('v_nid_noi', 'นิดหน่อย', 'nîd-nòi')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">nîd-nòi</span>
+                    <span class="v-script">(นิดหน่อย)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">a bit …..</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('v_nid_noi', 'nîd-nòi (นิดหน่อย)')">🎙️</button>
+                  </div>
+                </li>
+
+                <li class="vocab-item" data-key="v_mak" onclick="playAudioOrTTS('v_mak', 'มาก', 'mâk')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">mâk</span>
+                    <span class="v-script">(มาก)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">very, much</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('v_mak', 'mâk (มาก)')">🎙️</button>
+                  </div>
+                </li>
+
+                <li class="vocab-item" data-key="v_mai_loey" onclick="playAudioOrTTS('v_mai_loey', 'ไม่เลย', 'mâi...loey')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">mâi……loey</span>
+                    <span class="v-script">(ไม่...เลย)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">not at all</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('v_mai_loey', 'mâi……loey (ไม่...เลย)')">🎙️</button>
+                  </div>
+                </li>
+
+                <li class="vocab-item" data-key="v_wang" onclick="playAudioOrTTS('v_wang', 'ว่าง', 'wâng')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">wâng</span>
+                    <span class="v-script">(ว่าง)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">free / available</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('v_wang', 'wâng (ว่าง)')">🎙️</button>
+                  </div>
+                </li>
+
+                <li class="vocab-item" data-key="v_garn_baan" onclick="playAudioOrTTS('v_garn_baan', 'การบ้าน', 'garn-bâan')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">garn-bâan</span>
+                    <span class="v-script">(การบ้าน)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">homework</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('v_garn_baan', 'garn-bâan (การบ้าน)')">🎙️</button>
+                  </div>
+                </li>
+
+                <li class="vocab-item" data-key="v_sorb" onclick="playAudioOrTTS('v_sorb', 'สอบ, ข้อสอบ', 'Sòrb, khôr-Sòrb')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">Sòrb, khôr-Sòrb</span>
+                    <span class="v-script">(สอบ, ข้อสอบ)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">Exam, test</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('v_sorb', 'Sòrb, khôr-Sòrb (สอบ, ข้อสอบ)')">🎙️</button>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="vocab-divider">
+                <span>Adjectives (คำคุณศัพท์)</span>
+              </div>
+
+              <ul class="vocab-list">
+                <li class="vocab-item" data-key="v_yaak" onclick="playAudioOrTTS('v_yaak', 'ยาก', 'Yâak')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">Yâak</span>
+                    <span class="v-script">(ยาก)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">difficult</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('v_yaak', 'Yâak (ยาก)')">🎙️</button>
+                  </div>
+                </li>
+                <li class="vocab-item" data-key="v_ngaai" onclick="playAudioOrTTS('v_ngaai', 'ง่าย', 'Ngâai')">
+                  <div class="v-thai-col">
+                    <span class="v-trans">Ngâai</span>
+                    <span class="v-script">(ง่าย)</span>
+                  </div>
+                  <div class="v-arrow">➔</div>
+                  <div class="v-en-col">easy</div>
+                  <div class="v-btn-group">
+                    <button class="v-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('v_ngaai', 'Ngâai (ง่าย)')">🎙️</button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="page-number-tag">Page 3</div>
+        </article>
+
+        <!-- PAGE 4: HOW DO YOU FEEL IF...? -->
+        <article class="page-card" id="page-4" data-page="4">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Practice Exercise</span>
+              <h2 class="page-title">How do you feel if……..?</h2>
+            </div>
+            <div class="exercise-actions">
+              <button class="outline-btn" onclick="toggleAnswers('p4')">👁️ Toggle Answers</button>
+              <button class="outline-btn" onclick="resetExercise('p4')">🔄 Reset</button>
+            </div>
+          </div>
+
+          <div class="page-content">
+            <p class="section-desc">Type your feeling in English or Thai (e.g. Scared / กลัว, Sleepy / ง่วง):</p>
+            <div class="quiz-fill-list" id="p4-list">
+              <div class="quiz-row" data-suggest="Scared (glua / กลัว)">
+                <div class="q-num">1</div>
+                <div class="q-text">• You watch horror film alone at night.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Your feeling...">
+                  <span class="answer-badge hidden">Scared / glua (กลัว)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row" data-suggest="Sleepy (ngûang / ง่วง) / Tired (nùea / เหนื่อย)">
+                <div class="q-num">2</div>
+                <div class="q-text">• You are lack of sleep</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Your feeling...">
+                  <span class="answer-badge hidden">Sleepy / ngûang (ง่วง)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row" data-suggest="Happy / Relieved / Stress">
+                <div class="q-num">3</div>
+                <div class="q-text">• Your boss take MC.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Your feeling...">
+                  <span class="answer-badge hidden">Happy (มีความสุข) / wâng (ว่าง)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row" data-suggest="Stress (Khrîat) / Scared (glua) / Surprised">
+                <div class="q-num">4</div>
+                <div class="q-text">• You forgot to join a meeting with client.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Your feeling...">
+                  <span class="answer-badge hidden">Stress (Khrîat) / dtok-jai (ตกใจ)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row" data-suggest="Bored (Bùea / เบื่อ)">
+                <div class="q-num">5</div>
+                <div class="q-text">• You have nothing to do</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Your feeling...">
+                  <span class="answer-badge hidden">Bored / Bùea (เบื่อ)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row" data-suggest="Excited (dteùun-dtên) / Happy (mee kwam-sùk)">
+                <div class="q-num">6</div>
+                <div class="q-text">• You win lottery</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Your feeling...">
+                  <span class="answer-badge hidden">Excited / dteùun-dtên (ตื่นเต้น)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row" data-suggest="Sad (sĭa-jai / เสียใจ) / Stress (Khrîat)">
+                <div class="q-num">7</div>
+                <div class="q-text">• You failed exam.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Your feeling...">
+                  <span class="answer-badge hidden">Sad / sĭa-jai (เสียใจ)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row" data-suggest="Stress (Khrîat / เครียด) / Tired (nùea)">
+                <div class="q-num">8</div>
+                <div class="q-text">• Your boss assigned too much work</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Your feeling...">
+                  <span class="answer-badge hidden">Stress / Khrîat (เครียด)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row" data-suggest="Happy / Excited (dteùun-dtên)">
+                <div class="q-num">9</div>
+                <div class="q-text">• You travel to your dream country</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Your feeling...">
+                  <span class="answer-badge hidden">Happy / Excited (ตื่นเต้น)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-number-tag">Page 4</div>
+        </article>
+
+        <!-- PAGE 5: MATCH PICTURES WITH THE WORD -->
+        <article class="page-card" id="page-5" data-page="5">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Interactive Game</span>
+              <h2 class="page-title">Please match pictures with the word in right side.</h2>
+            </div>
+            <button class="outline-btn" onclick="resetMatchingGame()">🔄 Reset Game</button>
+          </div>
+
+          <div class="page-content">
+            <div class="matching-container">
+              
+              <!-- LEFT PICTURE CARDS -->
+              <div class="match-cards-grid" id="matchCardsGrid">
+                
+                <!-- 1. Sad boy -->
+                <div class="match-target-card" data-correct="Sĭa-jai" data-matched="false">
+                  <div class="target-pic sad-boy">
+                    <span class="pic-emoji">😢</span>
+                    <span class="pic-label">Sad boy crying</span>
+                  </div>
+                  <div class="drop-zone" onclick="assignSelectedWord(this)">Click word on right</div>
+                </div>
+
+                <!-- 2. Angry girl -->
+                <div class="match-target-card" data-correct="Groat" data-matched="false">
+                  <div class="target-pic angry-girl">
+                    <span class="pic-emoji">😠</span>
+                    <span class="pic-label">Angry girl fuming</span>
+                  </div>
+                  <div class="drop-zone" onclick="assignSelectedWord(this)">Click word on right</div>
+                </div>
+
+                <!-- 3. Sleepy boy (NNN) -->
+                <div class="match-target-card" data-correct="Ngûang" data-matched="false">
+                  <div class="target-pic sleepy-yawn">
+                    <span class="pic-emoji">🥱</span>
+                    <span class="pic-label">Boy yawning NNN</span>
+                  </div>
+                  <div class="drop-zone" onclick="assignSelectedWord(this)">Click word on right</div>
+                </div>
+
+                <!-- 4. Hungry girl (holding burger) -->
+                <div class="match-target-card" data-correct="Hĭw" data-matched="false">
+                  <div class="target-pic hungry-burger">
+                    <span class="pic-emoji">🍔</span>
+                    <span class="pic-label">Girl with burger</span>
+                  </div>
+                  <div class="drop-zone" onclick="assignSelectedWord(this)">Click word on right</div>
+                </div>
+
+                <!-- 5. Happy girl -->
+                <div class="match-target-card" data-correct="Mee kwam sùk" data-matched="false">
+                  <div class="target-pic happy-girl">
+                    <span class="pic-emoji">😆</span>
+                    <span class="pic-label">Happy cheerful girl</span>
+                  </div>
+                  <div class="drop-zone" onclick="assignSelectedWord(this)">Click word on right</div>
+                </div>
+
+                <!-- 6. Bored boy lying down -->
+                <div class="match-target-card" data-correct="Bùea" data-matched="false">
+                  <div class="target-pic bored-lying">
+                    <span class="pic-emoji">🛌</span>
+                    <span class="pic-label">Bored boy lying</span>
+                  </div>
+                  <div class="drop-zone" onclick="assignSelectedWord(this)">Click word on right</div>
+                </div>
+
+                <!-- 7. Scared girl -->
+                <div class="match-target-card" data-correct="Glua" data-matched="false">
+                  <div class="target-pic scared-girl">
+                    <span class="pic-emoji">😱</span>
+                    <span class="pic-label">Girl trembling</span>
+                  </div>
+                  <div class="drop-zone" onclick="assignSelectedWord(this)">Click word on right</div>
+                </div>
+
+              </div>
+
+              <!-- RIGHT SIDE WORD BANK -->
+              <div class="word-bank-box">
+                <div class="word-bank-header">Word Bank</div>
+                <div class="word-bank-list" id="wordBankList">
+                  <button class="word-chip" data-word="Mee kwam sùk" onclick="selectWordChip(this)">Mee kwam sùk <span class="th-hint">(มีความสุข)</span></button>
+                  <button class="word-chip" data-word="Ngûang" onclick="selectWordChip(this)">Ngûang <span class="th-hint">(ง่วง)</span></button>
+                  <button class="word-chip" data-word="Groat" onclick="selectWordChip(this)">Groat <span class="th-hint">(โกรธ)</span></button>
+                  <button class="word-chip" data-word="Sĭa-jai" onclick="selectWordChip(this)">Sĭa-jai <span class="th-hint">(เสียใจ)</span></button>
+                  <button class="word-chip" data-word="Hĭw" onclick="selectWordChip(this)">Hĭw <span class="th-hint">(หิว)</span></button>
+                  <button class="word-chip" data-word="Bùea" onclick="selectWordChip(this)">Bùea <span class="th-hint">(เบื่อ)</span></button>
+                  <button class="word-chip" data-word="Glua" onclick="selectWordChip(this)">Glua <span class="th-hint">(กลัว)</span></button>
+                </div>
+
+                <div class="example-sentence-box" data-key="jenny_scared" onclick="playAudioOrTTS('jenny_scared', 'เจนนี่กลัวหมา', 'Jenny is scared of the dog.')">
+                  <div class="sent-badge">Target Sentence</div>
+                  <div class="sent-text">Jenny is scared of the dog.</div>
+                  <div class="sent-th">Jenny glua măa. (เจนนี่กลัวหมา)</div>
+                  <div class="sent-btn-row">
+                    <button class="mini-audio-btn">🔊 Listen</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('jenny_scared', 'Jenny is scared of the dog (เจนนี่กลัวหมา)')">🎙️ Record</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="page-number-tag">Page 5</div>
+        </article>
+
+        <!-- PAGE 6: CONVERSATION 1 -->
+        <article class="page-card" id="page-6" data-page="6">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Dialogue</span>
+              <h2 class="page-title">Conversation</h2>
+            </div>
+            <button class="sound-all-btn" onclick="playFullDialogue('dialogue-p6')">▶️ Play Full Conversation</button>
+          </div>
+
+          <div class="page-content">
+            <div class="chat-dialogue-card" id="dialogue-p6">
+              
+              <!-- Day 1 -->
+              <div class="dialogue-date-stamp">Day 1: Planning to watch movie</div>
+
+              <div class="dialogue-bubble joe" data-key="dia_p6_1" onclick="playAudioOrTTS('dia_p6_1', 'ซาร่า วันนี้ไปดูหนังกันไหม', 'Joe: Sarah wan-nêe bpaii doo năng gan mái?')">
+                <div class="speaker-avatar">👦 Joe</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Sarah wan-nêe bpaii doo năng gan mái?</div>
+                  <div class="bubble-thai-script">ซาร่า วันนี้ไปดูหนังกันไหม?</div>
+                  <div class="bubble-en">Sarah, do you want to go watch a movie together today?</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p6_1', 'Joe: Sarah wan-nêe bpaii doo năng gan mái?')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble sarah" data-key="dia_p6_2" onclick="playAudioOrTTS('dia_p6_2', 'ขอโทษนะ วันนี้เราไม่ว่าง เราต้องอ่านหนังสือ เรามีสอบพรุ่งนี้', 'Sarah: khŏw tôd ná wan-nêe rao mâi wâng...')">
+                <div class="speaker-avatar">👧 Sarah</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">khŏw tôd ná wan-nêe rao mâi wâng.</div>
+                  <div class="bubble-thai-trans">Rao dtông aàn năng-sŭe. Rao mee sòrb prûng-nêe</div>
+                  <div class="bubble-thai-script">ขอโทษนะ วันนี้เราไม่ว่าง เราต้องอ่านหนังสือ เรามีสอบพรุ่งนี้</div>
+                  <div class="bubble-en">Sorry, I am not free today. I have to read books. I have an exam tomorrow.</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p6_2', 'Sarah: khŏw tôd ná wan-nêe rao mâi wâng...')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble joe" data-key="dia_p6_3" onclick="playAudioOrTTS('dia_p6_3', 'โอเคได้เลย ไม่เป็นไร เราเข้าใจ โชคดีนะ', 'Joe: okay dâi loey...')">
+                <div class="speaker-avatar">👦 Joe</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">okay dâi loey. Mâi bpen rai. Rao khâo-jai. Chôk-dee ná</div>
+                  <div class="bubble-thai-script">โอเคได้เลย ไม่เป็นไร เราเข้าใจ โชคดีนะ</div>
+                  <div class="bubble-en">Okay, sure thing! No problem. I understand. Good luck!</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p6_3', 'Joe: okay dâi loey. Mâi bpen rai.')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Next Day -->
+              <div class="dialogue-date-stamp next-day">Next day (วันต่อมา)</div>
+
+              <div class="dialogue-bubble joe" data-key="dia_p6_4" onclick="playAudioOrTTS('dia_p6_4', 'ซาร่า สอบเป็นยังไงบ้าง', 'Joe: Sarah sòrb bpen yang-ngai bâang?')">
+                <div class="speaker-avatar">👦 Joe</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Sarah sòrb bpen yang-ngai bâang?</div>
+                  <div class="bubble-thai-script">ซาร่า สอบเป็นยังไงบ้าง?</div>
+                  <div class="bubble-en">Sarah, how was the exam?</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p6_4', 'Joe: Sarah sòrb bpen yang-ngai bâang?')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble sarah" data-key="dia_p6_5" onclick="playAudioOrTTS('dia_p6_5', 'ข้อสอบไม่ค่อยยาก', 'Sarah: khôr-sòrb mâi kôii yâak')">
+                <div class="speaker-avatar">👧 Sarah</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">khôr-sòrb mâi kôii yâak</div>
+                  <div class="bubble-thai-script">ข้อสอบไม่ค่อยยาก</div>
+                  <div class="bubble-en">The exam wasn't very difficult.</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p6_5', 'Sarah: khôr-sòrb mâi kôii yâak')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble joe" data-key="dia_p6_6" onclick="playAudioOrTTS('dia_p6_6', 'เธอเครียดไหม รู้สึกยังไงบ้าง', 'Joe: Ther khrîat mái? rôo-sùk yang-ngai bâang?')">
+                <div class="speaker-avatar">👦 Joe</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Ther khrîat mái? rôo-sùk yang-ngai bâang?</div>
+                  <div class="bubble-thai-script">เธอเครียดไหม? รู้สึกยังไงบ้าง?</div>
+                  <div class="bubble-en">Are you stressed? How are you feeling?</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p6_6', 'Joe: Ther khrîat mái?')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble sarah" data-key="dia_p6_7" onclick="playAudioOrTTS('dia_p6_7', 'เราเครียดนิดหน่อยและง่วงมาก', 'Sarah: Rao khrîat nid-nòi láe ngûang mâk')">
+                <div class="speaker-avatar">👧 Sarah</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Rao khrîat nid-nòi láe ngûang mâk</div>
+                  <div class="bubble-thai-script">เราเครียดนิดหน่อยและง่วงมาก</div>
+                  <div class="bubble-en">I am a bit stressed and very sleepy!</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p6_7', 'Sarah: Rao khrîat nid-nòi láe ngûang mâk')">🎙️</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="page-number-tag">Page 6</div>
+        </article>
+
+        <!-- PAGE 7: GRAMMAR - HOW IS IT? -->
+        <article class="page-card" id="page-7" data-page="7">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Grammar Focus</span>
+              <h2 class="page-title">Grammar : How is it?</h2>
+            </div>
+          </div>
+
+          <div class="page-content">
+            <div class="grammar-rule-box">
+              <div class="rule-icon">💡</div>
+              <div class="rule-text">
+                When you want to ask <strong>“How is…?”</strong> you can put the phrase<br>
+                <strong class="th-highlight">“เป็นยังไงบ้าง Bpen yang - ngai bâang? ”</strong> after a verb phrase or a noun.
+              </div>
+            </div>
+
+            <!-- STRUCTURE TABLE -->
+            <div class="grammar-structure-card">
+              <div class="struct-header">Sentence Pattern</div>
+              <div class="struct-table-wrapper">
+                <table class="struct-table">
+                  <thead>
+                    <tr>
+                      <th>Verb / Noun</th>
+                      <th>Bpen</th>
+                      <th>Yang-ngai?</th>
+                      <th>bâang</th>
+                      <th>Particles</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span class="t-trans">Bpaii thîao yîi-bpùn</span>
+                        <span class="t-th">ไปเที่ยวญี่ปุ่น</span>
+                        <span class="t-sub">(Travel Japan)</span>
+                      </td>
+                      <td>
+                        <span class="t-trans">Bpen</span>
+                        <span class="t-th">เป็น</span>
+                      </td>
+                      <td>
+                        <span class="t-trans">Yang-ngai?</span>
+                        <span class="t-th">ยังไง</span>
+                      </td>
+                      <td>
+                        <span class="t-trans">bâang</span>
+                        <span class="t-th">บ้าง</span>
+                      </td>
+                      <td>
+                        <span class="t-trans">Krub / ka?</span>
+                        <span class="t-th">ครับ / ค่ะ</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- ANSWERS SECTION -->
+            <div class="grammar-answers-card">
+              <div class="struct-header">How to Answer (คำตอบ):</div>
+              <div class="answers-grid">
+                
+                <div class="ans-item" data-key="ans_sanuk_mak" onclick="playAudioOrTTS('ans_sanuk_mak', 'สนุกมาก', 'Sa-nùk mâk - Very fun')">
+                  <div class="ans-th">สนุกมาก</div>
+                  <div class="ans-trans">Sa-nùk mâk</div>
+                  <div class="ans-en">Very fun!</div>
+                  <div class="ans-btn-strip">
+                    <span class="ans-audio-icon">🔊</span>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('ans_sanuk_mak', 'สนุกมาก (Sa-nùk mâk)')">🎙️</button>
+                  </div>
+                </div>
+
+                <div class="ans-item" data-key="ans_sanuk_dee" onclick="playAudioOrTTS('ans_sanuk_dee', 'สนุกดี', 'Sa-nùk dee - Pretty good')">
+                  <div class="ans-th">สนุกดี</div>
+                  <div class="ans-trans">Sa-nùk dee</div>
+                  <div class="ans-en">Fun / Pretty good</div>
+                  <div class="ans-btn-strip">
+                    <span class="ans-audio-icon">🔊</span>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('ans_sanuk_dee', 'สนุกดี (Sa-nùk dee)')">🎙️</button>
+                  </div>
+                </div>
+
+                <div class="ans-item" data-key="ans_buea_nid_noi" onclick="playAudioOrTTS('ans_buea_nid_noi', 'เบื่อนิดหน่อย', 'Bùea nîd-nòi - A bit bored')">
+                  <div class="ans-th">เบื่อนิดหน่อย</div>
+                  <div class="ans-trans">Bùea nîd-nòi</div>
+                  <div class="ans-en">A bit bored</div>
+                  <div class="ans-btn-strip">
+                    <span class="ans-audio-icon">🔊</span>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('ans_buea_nid_noi', 'เบื่อนิดหน่อย (Bùea nîd-nòi)')">🎙️</button>
+                  </div>
+                </div>
+
+                <div class="ans-item" data-key="ans_mai_sanuk_loey" onclick="playAudioOrTTS('ans_mai_sanuk_loey', 'ไม่สนุกเลย', 'Mâi sa-nùk loey - Not fun at all')">
+                  <div class="ans-th">ไม่สนุกเลย</div>
+                  <div class="ans-trans">Mâi sa-nùk loey</div>
+                  <div class="ans-en">Not fun at all</div>
+                  <div class="ans-btn-strip">
+                    <span class="ans-audio-icon">🔊</span>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('ans_mai_sanuk_loey', 'ไม่สนุกเลย (Mâi sa-nùk loey)')">🎙️</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <div class="page-number-tag">Page 7</div>
+        </article>
+
+        <!-- PAGE 8: TRANSLATE INTO THAI (DIALOGUES) -->
+        <article class="page-card" id="page-8" data-page="8">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Translation Task</span>
+              <h2 class="page-title">Please translate the following into Thai</h2>
+            </div>
+            <div class="exercise-actions">
+              <button class="outline-btn" onclick="toggleAnswers('p8')">👁️ Toggle Model Thai</button>
+            </div>
+          </div>
+
+          <div class="page-content">
+            
+            <!-- Dialogue Pair 1 -->
+            <div class="trans-dialogue-block">
+              <div class="block-tag">Dialogue 1: Going to England</div>
+
+              <div class="trans-row">
+                <div class="speaker-tag speaker-a">A:</div>
+                <div class="trans-body">
+                  <div class="orig-en">Tomorrow you go England right? Are you excited?</div>
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <div class="answer-badge hidden p8-ans">
+                    <span class="th-model">Prûng-nêe khun bpai pra-têd Ang-krit châi mái? Khun dteùun-dtên mái?</span>
+                    <span class="th-script">(พรุ่งนี้คุณไปประเทศอังกฤษใช่ไหม คุณตื่นเต้นไหม?)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trans-row">
+                <div class="speaker-tag speaker-b">B:</div>
+                <div class="trans-body">
+                  <div class="orig-en">Yes I am very excited. How was your work?</div>
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <div class="answer-badge hidden p8-ans">
+                    <span class="th-model">Châi, rao dteùun-dtên mâk. Ngaan khun bpen yang-ngai bâang?</span>
+                    <span class="th-script">(ใช่ เราตื่นเต้นมาก งานคุณเป็นยังไงบ้าง?)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trans-row">
+                <div class="speaker-tag speaker-a">A:</div>
+                <div class="trans-body">
+                  <div class="orig-en">okay it’s a bit stressful, but fun.</div>
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <div class="answer-badge hidden p8-ans">
+                    <span class="th-model">Okay khrîat nîd-nòi, dtàe sa-nùk dee.</span>
+                    <span class="th-script">(โอเค เครียดนิดหน่อย แต่สนุกดี)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dialogue Pair 2 -->
+            <div class="trans-dialogue-block">
+              <div class="block-tag">Dialogue 2: Thailand Trip</div>
+
+              <div class="trans-row">
+                <div class="speaker-tag speaker-a">A:</div>
+                <div class="trans-body">
+                  <div class="orig-en">How was Thailand trip?</div>
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <div class="answer-badge hidden p8-ans">
+                    <span class="th-model">Bpai thîao pra-têd Thai bpen yang-ngai bâang?</span>
+                    <span class="th-script">(ไปเที่ยวประเทศไทยเป็นยังไงบ้าง?)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trans-row">
+                <div class="speaker-tag speaker-b">B:</div>
+                <div class="trans-body">
+                  <div class="orig-en">I am very happy to go Thailand.<br>I went to Bangkok and Phuket. It was very fun but</div>
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <div class="answer-badge hidden p8-ans">
+                    <span class="th-model">Rao mee kwam-sùk mâk thîi dâi bpai pra-têd Thai. Rao bpai Krung-thêep láe Phuket. Sa-nùk mâk dtàe...</span>
+                    <span class="th-script">(เรามีความสุขมากที่ได้ไปประเทศไทย เราไปกรุงเทพฯ และภูเก็ต สนุกมาก แต่...)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trans-row">
+                <div class="speaker-tag speaker-a">A:</div>
+                <div class="trans-body">
+                  <div class="orig-en">Are you tired?</div>
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <div class="answer-badge hidden p8-ans">
+                    <span class="th-model">Khun nùea mái?</span>
+                    <span class="th-script">(คุณเหนื่อยไหม?)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trans-row">
+                <div class="speaker-tag speaker-b">B:</div>
+                <div class="trans-body">
+                  <div class="orig-en">I am not tired at all.</div>
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <div class="answer-badge hidden p8-ans">
+                    <span class="th-model">Rao mâi nùea loey.</span>
+                    <span class="th-script">(เราไม่เหนื่อยเลย)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="page-number-tag">Page 8</div>
+        </article>
+
+        <!-- PAGE 9: VOCABULARY PART 2 - OCCUPATIONS -->
+        <article class="page-card" id="page-9" data-page="9">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Vocabulary</span>
+              <h2 class="page-title">Vocabulary Part 2 : Occupations</h2>
+            </div>
+            <button class="sound-all-btn" onclick="playPageVocabulary(['aa-chêep: Occupation', 'Nâk thû-rá-kit: Business man', 'Nâk rông: Singer', 'Nâk don-dtree: Musician', 'Nâk Ban-chee: Accountant', 'Nâk Bin: Pilot', 'Nâk khòa: Reporter', 'Nâk garn-mueang: Politician', 'Nâk sà-dang: Actor', 'Dtam-rùat: Police', 'Thà-hărn: soldier', 'Pha-yaa-baan: nurse', 'Pôr-khâa: merchant'])">🔊 Listen All</button>
+          </div>
+
+          <div class="page-content">
+            <p class="section-desc">Notice the prefix <strong>"Nâk (นัก-)"</strong> which refers to a specialist or professional person!</p>
+            
+            <div class="occupations-grid">
+              
+              <!-- aa-chêep -->
+              <div class="job-card highlight" data-key="job_aacheep" onclick="playAudioOrTTS('job_aacheep', 'อาชีพ', 'aa-chêep - Occupation')">
+                <div class="job-icon">💼</div>
+                <div class="job-info">
+                  <div class="job-trans">aa-chêep</div>
+                  <div class="job-th">(อาชีพ)</div>
+                  <div class="job-en">Occupation / Career</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_aacheep', 'aa-chêep (อาชีพ - Occupation)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Nâk thû-rá-kit -->
+              <div class="job-card" data-key="job_nak_thurakit" onclick="playAudioOrTTS('job_nak_thurakit', 'นักธุรกิจ', 'Nâk thû-rá-kit - Business man')">
+                <div class="job-icon">👔</div>
+                <div class="job-info">
+                  <div class="job-trans">Nâk thû-rá-kit</div>
+                  <div class="job-th">(นักธุรกิจ)</div>
+                  <div class="job-en">Business man</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_nak_thurakit', 'Nâk thû-rá-kit (นักธุรกิจ)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Nâk rông -->
+              <div class="job-card" data-key="job_nak_rong" onclick="playAudioOrTTS('job_nak_rong', 'นักร้อง', 'Nâk rông - Singer')">
+                <div class="job-icon">🎤</div>
+                <div class="job-info">
+                  <div class="job-trans">Nâk rông</div>
+                  <div class="job-th">(นักร้อง)</div>
+                  <div class="job-en">Singer</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_nak_rong', 'Nâk rông (นักร้อง)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Nâk don-dtree -->
+              <div class="job-card" data-key="job_nak_dondtree" onclick="playAudioOrTTS('job_nak_dondtree', 'นักดนตรี', 'Nâk don-dtree - Musician')">
+                <div class="job-icon">🎸</div>
+                <div class="job-info">
+                  <div class="job-trans">Nâk don-dtree</div>
+                  <div class="job-th">(นักดนตรี)</div>
+                  <div class="job-en">Musician</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_nak_dondtree', 'Nâk don-dtree (นักดนตรี)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Nâk Ban-chee -->
+              <div class="job-card" data-key="job_nak_banchee" onclick="playAudioOrTTS('job_nak_banchee', 'นักบัญชี', 'Nâk Ban-chee - Accountant')">
+                <div class="job-icon">📊</div>
+                <div class="job-info">
+                  <div class="job-trans">Nâk Ban-chee</div>
+                  <div class="job-th">(นักบัญชี)</div>
+                  <div class="job-en">Accountant</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_nak_banchee', 'Nâk Ban-chee (นักบัญชี)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Nâk Bin -->
+              <div class="job-card" data-key="job_nak_bin" onclick="playAudioOrTTS('job_nak_bin', 'นักบิน', 'Nâk Bin - Pilot')">
+                <div class="job-icon">✈️</div>
+                <div class="job-info">
+                  <div class="job-trans">Nâk Bin</div>
+                  <div class="job-th">(นักบิน)</div>
+                  <div class="job-en">Pilot</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_nak_bin', 'Nâk Bin (นักบิน)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Nâk khòa -->
+              <div class="job-card" data-key="job_nak_khoa" onclick="playAudioOrTTS('job_nak_khoa', 'นักข่าว', 'Nâk khòa - Reporter')">
+                <div class="job-icon">📰</div>
+                <div class="job-info">
+                  <div class="job-trans">Nâk khòa</div>
+                  <div class="job-th">(นักข่าว)</div>
+                  <div class="job-en">Reporter</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_nak_khoa', 'Nâk khòa (นักข่าว)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Nâk garn-mueang -->
+              <div class="job-card" data-key="job_nak_garnmueang" onclick="playAudioOrTTS('job_nak_garnmueang', 'นักการเมือง', 'Nâk garn-mueang - Politician')">
+                <div class="job-icon">🏛️</div>
+                <div class="job-info">
+                  <div class="job-trans">Nâk garn-mueang</div>
+                  <div class="job-th">(นักการเมือง)</div>
+                  <div class="job-en">Politician</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_nak_garnmueang', 'Nâk garn-mueang (นักการเมือง)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Nâk sà-dang/Dara -->
+              <div class="job-card" data-key="job_nak_sadang" onclick="playAudioOrTTS('job_nak_sadang', 'นักแสดง, ดารา', 'Nâk sà-dang / Dara - Actor / Actress')">
+                <div class="job-icon">🎬</div>
+                <div class="job-info">
+                  <div class="job-trans">Nâk sà-dang / Dara</div>
+                  <div class="job-th">(นักแสดง / ดารา)</div>
+                  <div class="job-en">Actor / Actress</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_nak_sadang', 'Nâk sà-dang / Dara (นักแสดง/ดารา)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Dtam-rùat -->
+              <div class="job-card" data-key="job_dtamruat" onclick="playAudioOrTTS('job_dtamruat', 'ตำรวจ', 'Dtam-rùat - Police')">
+                <div class="job-icon">👮</div>
+                <div class="job-info">
+                  <div class="job-trans">Dtam-rùat</div>
+                  <div class="job-th">(ตำรวจ)</div>
+                  <div class="job-en">Police</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_dtamruat', 'Dtam-rùat (ตำรวจ - Police)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Thà-hărn -->
+              <div class="job-card" data-key="job_thaharn" onclick="playAudioOrTTS('job_thaharn', 'ทหาร', 'Thà-hărn - soldier')">
+                <div class="job-icon">🪖</div>
+                <div class="job-info">
+                  <div class="job-trans">Thà-hărn</div>
+                  <div class="job-th">(ทหาร)</div>
+                  <div class="job-en">soldier</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_thaharn', 'Thà-hărn (ทหาร - Soldier)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Pha-yaa-baan -->
+              <div class="job-card" data-key="job_phayaabaan" onclick="playAudioOrTTS('job_phayaabaan', 'พยาบาล', 'Pha-yaa-baan - nurse')">
+                <div class="job-icon">👩‍⚕️</div>
+                <div class="job-info">
+                  <div class="job-trans">Pha-yaa-baan</div>
+                  <div class="job-th">(พยาบาล)</div>
+                  <div class="job-en">nurse</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_phayaabaan', 'Pha-yaa-baan (พยาบาล - Nurse)')">🎙️</button>
+                </div>
+              </div>
+
+              <!-- Pôr-khâa -->
+              <div class="job-card" data-key="job_porkhaa" onclick="playAudioOrTTS('job_porkhaa', 'พ่อค้า', 'Pôr-khâa - merchant')">
+                <div class="job-icon">🏪</div>
+                <div class="job-info">
+                  <div class="job-trans">Pôr-khâa</div>
+                  <div class="job-th">(พ่อค้า)</div>
+                  <div class="job-en">merchant / shopkeeper</div>
+                </div>
+                <div class="job-btn-group">
+                  <button class="speak-mini-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('job_porkhaa', 'Pôr-khâa (พ่อค้า - Merchant)')">🎙️</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="page-number-tag">Page 9</div>
+        </article>
+
+        <!-- PAGE 10: QUIZ - WHAT DO YOU DO? -->
+        <article class="page-card" id="page-10" data-page="10">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Interactive Quiz</span>
+              <h2 class="page-title">Quiz : What do you do ?</h2>
+            </div>
+            <div class="exercise-actions">
+              <button class="outline-btn" onclick="toggleAnswers('p10')">👁️ Show Model Answers</button>
+            </div>
+          </div>
+
+          <div class="page-content">
+            
+            <!-- Asking Questions Box -->
+            <div class="question-patterns-card">
+              <div class="q-card-header">Common Ways to Ask "What do you do?"</div>
+              <div class="q-pattern-list">
+                <div class="pattern-item" data-key="q_aacheep_arai" onclick="playAudioOrTTS('q_aacheep_arai', 'คุณทำอาชีพอะไร', 'Khun tam aa-chêep a-rai?')">
+                  <span class="pat-tag">Q1.</span>
+                  <span class="pat-trans">Khun tam aa-chêep a-rai?</span>
+                  <span class="pat-th">(คุณทำอาชีพอะไร?)</span>
+                  <div class="v-btn-group">
+                    <button class="mini-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('q_aacheep_arai', 'Khun tam aa-chêep a-rai? (คุณทำอาชีพอะไร?)')">🎙️</button>
+                  </div>
+                </div>
+                <div class="pattern-item" data-key="q_ngaan_arai" onclick="playAudioOrTTS('q_ngaan_arai', 'คุณทำงานอะไร', 'Khun tam ngaan a-rai?')">
+                  <span class="pat-tag">Q2.</span>
+                  <span class="pat-trans">Khun tam ngaan a-rai?</span>
+                  <span class="pat-th">(คุณทำงานอะไร?)</span>
+                  <div class="v-btn-group">
+                    <button class="mini-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('q_ngaan_arai', 'Khun tam ngaan a-rai? (คุณทำงานอะไร?)')">🎙️</button>
+                  </div>
+                </div>
+              </div>
+              <div class="answer-template">
+                <strong>Answer :</strong> <input type="text" class="inline-input" placeholder="Phǒm/Chăn bpen... (ผม/ฉัน เป็น...)">
+              </div>
+            </div>
+
+            <!-- Translate items into Thai -->
+            <div class="quiz-sub-header">Please translate following into Thai.</div>
+            <div class="quiz-trans-list" id="p10-list">
+              
+              <div class="quiz-row">
+                <div class="q-num">1.</div>
+                <div class="q-text">I am a policeman.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <span class="answer-badge hidden p10-ans">Phǒm / Chăn bpen Dtam-rùat. (ผม/ฉันเป็นตำรวจ)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-num">2.</div>
+                <div class="q-text">You are a doctor.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <span class="answer-badge hidden p10-ans">Khun bpen Măw. (คุณเป็นหมอ)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-num">3.</div>
+                <div class="q-text">She is a nurse.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <span class="answer-badge hidden p10-ans">Khao / Ther bpen Pha-yaa-baan. (เขา/เธอเป็นพยาบาล)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-num">4.</div>
+                <div class="q-text">What is Lisa blackpink’s job?</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <span class="answer-badge hidden p10-ans">Lisa Blackpink tam aa-chêep a-rai? (ลิซ่า Blackpink ทำอาชีพอะไร?)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-num">5.</div>
+                <div class="q-text">Lisa is a singer at korea</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <span class="answer-badge hidden p10-ans">Lisa bpen Nâk rông thîi Gao-lěe. (ลิซ่าเป็นนักร้องที่เกาหลี)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-num">6.</div>
+                <div class="q-text">Tony is a news reporter.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <span class="answer-badge hidden p10-ans">Tony bpen Nâk khòa. (โทนี่เป็นนักข่าว)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-num">7.</div>
+                <div class="q-text">We are a soldier.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Type Thai translation...">
+                  <span class="answer-badge hidden p10-ans">Pûak-rao bpen Thà-hărn. (พวกเราเป็นทหาร)</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+          <div class="page-number-tag">Page 10</div>
+        </article>
+
+        <!-- PAGE 11: CONVERSATION 2 (TOM & SAM) -->
+        <article class="page-card" id="page-11" data-page="11">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Dialogue Practice</span>
+              <h2 class="page-title">Conversation</h2>
+            </div>
+            <button class="sound-all-btn" onclick="playFullDialogue('dialogue-p11')">▶️ Play Full Conversation</button>
+          </div>
+
+          <div class="page-content">
+            <div class="chat-dialogue-card" id="dialogue-p11">
+              
+              <div class="dialogue-bubble tom" data-key="dia_p11_1" onclick="playAudioOrTTS('dia_p11_1', 'แซม เป็นไงบ้าง ไม่ได้เจอกันนาน สบายดีไหม', 'Tom: Sam! Bpen ngai baang? Mâi dai jer gan naan...')">
+                <div class="speaker-avatar">👨 Tom</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Tom : Sam! Bpen ngai baang? <span class="text-highlight">Mâi dai jer gan naan</span>. Sa-baai dee mai?</div>
+                  <div class="bubble-thai-script">แซม! เป็นไงบ้าง? ไม่ได้เจอกันนาน สบายดีไหม?</div>
+                  <div class="bubble-en">Sam! How are you doing? Haven't seen each other for a long time. Are you doing well?</div>
+                  <div class="bubble-write-line">
+                    <input type="text" class="dialogue-input" placeholder="Write Thai notes / translation...">
+                  </div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p11_1', 'Tom: Sam! Bpen ngai baang? Mâi dai jer gan naan...')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble sam" data-key="dia_p11_2" onclick="playAudioOrTTS('dia_p11_2', 'อ้าวทอม ดีใจที่ได้เจอ เราสบายดี แล้วทอมล่ะ', 'Sam: Aôw Tom! Dee-jai thîi dâi jer...')">
+                <div class="speaker-avatar">🧑 Sam</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Sam : Aôw Tom! <span class="text-highlight">Dee-jai thîi dâi jer</span> . Rao sa-baai dee. Lâew Tom là?</div>
+                  <div class="bubble-thai-script">อ้าว ทอม! ดีใจที่ได้เจอ เราสบายดี แล้วทอมล่ะ?</div>
+                  <div class="bubble-en">Oh Tom! So glad to meet you. I'm doing well. And what about you, Tom?</div>
+                  <div class="bubble-write-line">
+                    <input type="text" class="dialogue-input" placeholder="Write Thai notes / translation...">
+                  </div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p11_2', 'Sam: Aôw Tom! Dee-jai thîi dâi jer...')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble tom" data-key="dia_p11_3" onclick="playAudioOrTTS('dia_p11_3', 'เราสบายดีเหมือนกัน แซมมาทำอะไรที่นี่', 'Tom: Rao sa-baai dee mŭean gun. Sam maa tam a-rai thîi-nîi?')">
+                <div class="speaker-avatar">👨 Tom</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Tom : Rao sa-baai dee mŭean gun. Sam <span class="text-highlight">maa tam a-rai thîi-nîi?</span></div>
+                  <div class="bubble-thai-script">เราสบายดีเหมือนกัน แซมมาทำอะไรที่นี่?</div>
+                  <div class="bubble-en">I'm well too. What did you come here for, Sam?</div>
+                  <div class="bubble-write-line">
+                    <input type="text" class="dialogue-input" placeholder="Write Thai notes / translation...">
+                  </div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p11_3', 'Tom: Rao sa-baai dee mŭean gun. Sam maa tam a-rai thîi-nîi?')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble sam" data-key="dia_p11_4" onclick="playAudioOrTTS('dia_p11_4', 'เราทำงานที่นี่', 'Sam: Rao tam-ngaan thîi-nîi')">
+                <div class="speaker-avatar">🧑 Sam</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Sam : Rao tam-ngaan thîi-nîi</div>
+                  <div class="bubble-thai-script">เราทำงานที่นี่</div>
+                  <div class="bubble-en">I work here.</div>
+                  <div class="bubble-write-line">
+                    <input type="text" class="dialogue-input" placeholder="Write Thai notes / translation...">
+                  </div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p11_4', 'Sam: Rao tam-ngaan thîi-nîi')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble tom" data-key="dia_p11_5" onclick="playAudioOrTTS('dia_p11_5', 'ทำงานอะไร', 'Tom: Tam-ngaarn a-rai?')">
+                <div class="speaker-avatar">👨 Tom</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Tom : Tam-ngaarn a-rai?</div>
+                  <div class="bubble-thai-script">ทำงานอะไร?</div>
+                  <div class="bubble-en">What work do you do?</div>
+                  <div class="bubble-write-line">
+                    <input type="text" class="dialogue-input" placeholder="Write Thai notes / translation...">
+                  </div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p11_5', 'Tom: Tam-ngaarn a-rai?')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble sam" data-key="dia_p11_6" onclick="playAudioOrTTS('dia_p11_6', 'เราเป็นนักบัญชี แล้วทอมล่ะทำงานอะไร', 'Sam: Rao bpen Nâk Ban-chee. Lâew Tom là tam ngaarn a-rai?')">
+                <div class="speaker-avatar">🧑 Sam</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Sam : Rao bpen Nâk Ban-chee. Lâew Tom là tam ngaarn a-rai?</div>
+                  <div class="bubble-thai-script">เราเป็นนักบัญชี แล้วทอมล่ะทำงานอะไร?</div>
+                  <div class="bubble-en">I am an accountant. And what about you Tom, what work do you do?</div>
+                  <div class="bubble-write-line">
+                    <input type="text" class="dialogue-input" placeholder="Write Thai notes / translation...">
+                  </div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p11_6', 'Sam: Rao bpen Nâk Ban-chee...')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble tom" data-key="dia_p11_7" onclick="playAudioOrTTS('dia_p11_7', 'เราเป็นหมอที่โรงพยาบาล ราฟเฟิล', 'Tom: Roa bpen măw thîi Rooong Pha-yaa-baan Raffle .')">
+                <div class="speaker-avatar">👨 Tom</div>
+                <div class="bubble-content">
+                  <div class="bubble-thai-trans">Tom : Roa bpen măw thîi Rooong Pha-yaa-baan Raffle .</div>
+                  <div class="bubble-thai-script">เราเป็นหมอที่โรงพยาบาล Raffle</div>
+                  <div class="bubble-en">I am a doctor at Raffle Hospital.</div>
+                  <div class="bubble-write-line">
+                    <input type="text" class="dialogue-input" placeholder="Write Thai notes / translation...">
+                  </div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p11_7', 'Tom: Roa bpen măw thîi Rooong Pha-yaa-baan Raffle .')">🎙️</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="page-number-tag">Page 11</div>
+        </article>
+
+        <!-- PAGE 12: CONJUNCTION - BECAUSE (PHRAW) -->
+        <article class="page-card" id="page-12" data-page="12">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Grammar Focus</span>
+              <h2 class="page-title">Conjunction : Because (phráw)</h2>
+            </div>
+            <div class="exercise-actions">
+              <button class="outline-btn" onclick="toggleAnswers('p12')">👁️ Show Translations</button>
+            </div>
+          </div>
+
+          <div class="page-content">
+            <div class="grammar-rule-box">
+              <div class="rule-icon">💡</div>
+              <div class="rule-text">
+                • Used to introduce a word or phrase that stands for a clause expressing an explanation or reason.
+              </div>
+            </div>
+
+            <!-- STRUCTURE TABLE -->
+            <div class="grammar-structure-card">
+              <div class="struct-table-wrapper">
+                <table class="struct-table">
+                  <thead>
+                    <tr>
+                      <th>Phǒm</th>
+                      <th>Chôop</th>
+                      <th>măa</th>
+                      <th class="col-highlight">Phráw (wâ)</th>
+                      <th>man</th>
+                      <th>Nâa-râk</th>
+                      <th>Krub/ka</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>I</td>
+                      <td>like</td>
+                      <td>dogs</td>
+                      <td class="col-highlight"><strong>Because</strong></td>
+                      <td>Subject (it)</td>
+                      <td>Verb/Adj (cute)</td>
+                      <td>Particle</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- EXAMPLES -->
+            <div class="examples-card">
+              <div class="ex-item" data-key="ex_phraw_1" onclick="playAudioOrTTS('ex_phraw_1', 'เธอไม่มาเพราะว่าฝนตก', 'She does not come because of raining.')">
+                <div class="ex-en"><strong>e.g.</strong> She does not come because of raining.</div>
+                <div class="ex-trans">Ther mâi maa Phráw (wâ) phǒn dtòk</div>
+                <div class="ex-th">(เธอไม่มาเพราะว่าฝนตก)</div>
+                <div class="v-btn-group">
+                  <button class="mini-audio-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('ex_phraw_1', 'Ther mâi maa Phráw (wâ) phǒn dtòk')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="ex-item" data-key="ex_phraw_2" onclick="playAudioOrTTS('ex_phraw_2', 'ทอมเสียใจเพราะว่าเขาสอบตก', 'Tom is sad because he failed exam.')">
+                <div class="ex-en"><strong>e.g.</strong> Tom is sad because he failed exam.</div>
+                <div class="ex-trans">Tom sĭa jai phráw (wâ) khao sòrb dtòk</div>
+                <div class="ex-th">(ทอมเสียใจเพราะว่าเขาสอบตก)</div>
+                <div class="v-btn-group">
+                  <button class="mini-audio-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('ex_phraw_2', 'Tom sĭa jai phráw (wâ) khao sòrb dtòk')">🎙️</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- QUIZ -->
+            <div class="quiz-sub-header">Quiz : Translate / Practice</div>
+            <div class="quiz-fill-list" id="p12-list">
+              
+              <div class="quiz-row">
+                <div class="q-text">Phǒm yùu bâan phráw phǒm mai sà-baai</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Translate to English...">
+                  <span class="answer-badge hidden p12-ans">I stay at home because I am not well (sick).</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-text">Tony khrîat phráw khǒo tam ngaan nàk</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Translate to English...">
+                  <span class="answer-badge hidden p12-ans">Tony is stressed because he works hard.</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-text">I am hungry because I don’t eat meal.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Translate to Thai...">
+                  <span class="answer-badge hidden p12-ans">Phǒm hĭw phráw (wâ) phǒm mâi gin khâo. (ผมหิวเพราะว่าผมไม่กินข้าว)</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-text">I might not go to Korea because I don’t have money</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Translate to Thai...">
+                  <span class="answer-badge hidden p12-ans">Rao âat mâi bpai Gao-lěe phráw mâi mee ngern.</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-text">I might not buy a new pen because it is not beautiful.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Translate to Thai...">
+                  <span class="answer-badge hidden p12-ans">Rao âat mâi séu bpàak-gaa mài phráw man mâi sŭai.</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-text">I might not go to BKK because I am not free.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Translate to Thai...">
+                  <span class="answer-badge hidden p12-ans">Rao âat mâi bpai Krung-thêep phráw rao mâi wâng.</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-text">I am scared because I don’t like a dog.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Translate to Thai...">
+                  <span class="answer-badge hidden p12-ans">Phǒm glua phráw (wâ) phǒm mâi chôop măa.</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-text">I am happy because I get a present.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Translate to Thai...">
+                  <span class="answer-badge hidden p12-ans">Rao mee kwam-sùk phráw rao dâi khǒhng-khwăn.</span>
+                </div>
+              </div>
+
+              <div class="quiz-row">
+                <div class="q-text">I was excited because I met a singer.</div>
+                <div class="q-input-wrap">
+                  <input type="text" class="interactive-input" placeholder="Translate to Thai...">
+                  <span class="answer-badge hidden p12-ans">Rao dteùun-dtên phráw rao jer nâk-rông.</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="page-number-tag">Page 12</div>
+        </article>
+
+        <!-- PAGE 13: GRAMMAR - WHY (TAM-MAI) -->
+        <article class="page-card" id="page-13" data-page="13">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Grammar Focus</span>
+              <h2 class="page-title">Grammar : Why (Tam-mai)</h2>
+            </div>
+            <div class="exercise-actions">
+              <button class="outline-btn" onclick="toggleAnswers('p13')">👁️ Show Thai Answers</button>
+            </div>
+          </div>
+
+          <div class="page-content">
+            
+            <!-- FORMULA BOX -->
+            <div class="formula-card">
+              <div class="formula-badge">Question Formula</div>
+              <div class="formula-formula">
+                <div class="f-box highlight">Tam-mai (ทำไม)</div>
+                <span class="f-plus">+</span>
+                <div class="f-box">Subject + Verb</div>
+              </div>
+            </div>
+
+            <!-- EXAMPLE -->
+            <div class="example-single" data-key="ex_tammai_1" onclick="playAudioOrTTS('ex_tammai_1', 'ทำไมคุณไม่ไปประเทศไทย', 'Why don’t you go to Thailand?')">
+              <div class="ex-en"><strong>e.g.</strong> Why don’t you go to Thailand?</div>
+              <div class="ex-trans"><strong>Tam-mai</strong> Khun mâi bpai pra-têd Thai?</div>
+              <div class="ex-th">(ทำไมคุณไม่ไปประเทศไทย?)</div>
+              <div class="v-btn-group">
+                <button class="mini-audio-btn">🔊</button>
+                <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('ex_tammai_1', 'Tam-mai Khun mâi bpai pra-têd Thai?')">🎙️</button>
+              </div>
+            </div>
+
+            <!-- QUIZ -->
+            <div class="quiz-sub-header">Quiz : translate the following.</div>
+            <div class="quiz-trans-list" id="p13-list">
+              
+              <!-- Q1 -->
+              <div class="quiz-qa-block">
+                <div class="qa-item">
+                  <div class="qa-label">1.</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Why did you go there?</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Tam-mai khun bpai thîi nân? (ทำไมคุณไปที่นั่น?)</div>
+                  </div>
+                </div>
+                <div class="qa-item reply">
+                  <div class="qa-label">↳</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Because I went to buy a mango there</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Phráw rao bpai séu má-mûang thîi nân. (เพราะเราไปซื้อมะม่วงที่นั่น)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q2 -->
+              <div class="quiz-qa-block">
+                <div class="qa-item">
+                  <div class="qa-label">2.</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Why do you like a dog?</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Tam-mai khun chôop măa? (ทำไมคุณชอบหมา?)</div>
+                  </div>
+                </div>
+                <div class="qa-item reply">
+                  <div class="qa-label">↳</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Because the dog is cute.</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Phráw măa nâa-râk. (เพราะหมาน่ารัก)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q3 -->
+              <div class="quiz-qa-block">
+                <div class="qa-item">
+                  <div class="qa-label">3.</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Why don’t you like Som-Tam?</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Tam-mai khun mâi chôop Sôm-dtam? (ทำไมคุณไม่ชอบส้มตำ?)</div>
+                  </div>
+                </div>
+                <div class="qa-item reply">
+                  <div class="qa-label">↳</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Because I cant eat spicy food.</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Phráw rao gin phèd mâi dâi. (เพราะเรากินเผ็ดไม่ได้)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q4 -->
+              <div class="quiz-qa-block">
+                <div class="qa-item">
+                  <div class="qa-label">4.</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Why do you learn Thai language?</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Tam-mai khun riean phaa-săa Thai? (ทำไมคุณเรียนภาษาไทย?)</div>
+                  </div>
+                </div>
+                <div class="qa-item reply">
+                  <div class="qa-label">↳</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Because I want to be able to speak Thai.</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Phráw rao yàak phûut phaa-săa Thai dâi. (เพราะเราอยากพูดภาษาไทยได้)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q5 -->
+              <div class="quiz-qa-block">
+                <div class="qa-item">
+                  <div class="qa-label">5.</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Why don’t you eat?</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Tam-mai khun mâi gin? (ทำไมคุณไม่กิน?)</div>
+                  </div>
+                </div>
+                <div class="qa-item reply">
+                  <div class="qa-label">↳</div>
+                  <div class="qa-body">
+                    <div class="qa-prompt">Because I am not hungry.</div>
+                    <input type="text" class="interactive-input" placeholder="Type Thai...">
+                    <div class="answer-badge hidden p13-ans">Phráw rao mâi hĭw. (เพราะเราไม่หิว)</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+          <div class="page-number-tag">Page 13</div>
+        </article>
+
+        <!-- PAGE 14: CONVERSATION 3 (A & B) -->
+        <article class="page-card" id="page-14" data-page="14">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Dialogue</span>
+              <h2 class="page-title">Conversation</h2>
+            </div>
+            <button class="sound-all-btn" onclick="playFullDialogue('dialogue-p14')">▶️ Play Full Conversation</button>
+          </div>
+
+          <div class="page-content">
+            <div class="chat-dialogue-card" id="dialogue-p14">
+              
+              <div class="dialogue-bubble a-speaker" data-key="dia_p14_1" onclick="playAudioOrTTS('dia_p14_1', 'วันนี้เธอว่างไหม', 'A: Today are you free?')">
+                <div class="speaker-avatar">🅰️ Person A</div>
+                <div class="bubble-content">
+                  <div class="bubble-en-main">Today are you free?</div>
+                  <div class="bubble-thai-trans">Wan-nêe ther wâng mái?</div>
+                  <div class="bubble-thai-script">วันนี้เธอว่างไหม?</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p14_1', 'A: Today are you free? (Wan-nêe ther wâng mái?)')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble b-speaker" data-key="dia_p14_2" onclick="playAudioOrTTS('dia_p14_2', 'ทำไม อยากทำอะไรเหรอ', 'B: Why? What do you want to do?')">
+                <div class="speaker-avatar">🅱️ Person B</div>
+                <div class="bubble-content">
+                  <div class="bubble-en-main">Why? What do you want to do?</div>
+                  <div class="bubble-thai-trans">Tam-mai? Yàak tam a-rai?</div>
+                  <div class="bubble-thai-script">ทำไม? อยากทำอะไร?</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p14_2', 'B: Why? What do you want to do?')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble a-speaker" data-key="dia_p14_3" onclick="playAudioOrTTS('dia_p14_3', 'เราอยากไปหาพ่อแม่ อยากไปด้วยกันไหม', 'A: I want to go see my parent...')">
+                <div class="speaker-avatar">🅰️ Person A</div>
+                <div class="bubble-content">
+                  <div class="bubble-en-main">I want to go see my parent. Do you want to go with me?</div>
+                  <div class="bubble-thai-trans">Rao yàak bpai hăa phôr-mâe. Yàak bpai gàb rao mái?</div>
+                  <div class="bubble-thai-script">เราอยากไปหาพ่อแม่ อยากไปด้วยกันไหม?</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p14_3', 'A: I want to go see my parent...')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble b-speaker" data-key="dia_p14_4" onclick="playAudioOrTTS('dia_p14_4', 'หืม ขอโทษนะเราไม่ว่าง', 'B: hmm. Sorry I am not free.')">
+                <div class="speaker-avatar">🅱️ Person B</div>
+                <div class="bubble-content">
+                  <div class="bubble-en-main">hmm. Sorry I am not free.</div>
+                  <div class="bubble-thai-trans">Hmm. Khŏw tôd ná rao mâi wâng.</div>
+                  <div class="bubble-thai-script">หืม ขอโทษนะ เราไม่ว่าง</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p14_4', 'B: hmm. Sorry I am not free.')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble a-speaker" data-key="dia_p14_5" onclick="playAudioOrTTS('dia_p14_5', 'ทำไมเธอไม่ว่าง', 'A: Why you are not free?')">
+                <div class="speaker-avatar">🅰️ Person A</div>
+                <div class="bubble-content">
+                  <div class="bubble-en-main">Why you are not free?</div>
+                  <div class="bubble-thai-trans">Tam-mai ther mâi wâng?</div>
+                  <div class="bubble-thai-script">ทำไมเธอไม่ว่าง?</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p14_5', 'A: Why you are not free?')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble b-speaker" data-key="dia_p14_6" onclick="playAudioOrTTS('dia_p14_6', 'เพราะว่าเราต้องเรียนภาษาไทยและภาษาจีน เรามีสอบพรุ่งนี้', 'B: Because I have to study...')">
+                <div class="speaker-avatar">🅱️ Person B</div>
+                <div class="bubble-content">
+                  <div class="bubble-en-main">Because I have to study Thai and Chinese language.<br>I have exams tomorrow.</div>
+                  <div class="bubble-thai-trans">Phráw rao dtông riean phaa-săa Thai láe phaa-săa Jeen. Rao mee sòrb prûng-nêe.</div>
+                  <div class="bubble-thai-script">เพราะเราต้องเรียนภาษาไทยและภาษาจีน เรามีสอบพรุ่งนี้</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p14_6', 'B: Because I have to study Thai and Chinese...')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble a-speaker" data-key="dia_p14_7" onclick="playAudioOrTTS('dia_p14_7', 'โอเคไม่เป็นไร เราจะไปโรงหนังและดูหนังกับพ่อแม่', 'A: okay never mind...')">
+                <div class="speaker-avatar">🅰️ Person A</div>
+                <div class="bubble-content">
+                  <div class="bubble-en-main">okay never mind. I will go to cinema and watch movie with my parent.</div>
+                  <div class="bubble-thai-trans">Okay mâi bpen rai. Rao jà bpai roong-năng láe doo năng gàb phôr-mâe.</div>
+                  <div class="bubble-thai-script">โอเคไม่เป็นไร เราจะไปโรงหนังและดูหนังกับพ่อแม่</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p14_7', 'A: okay never mind...')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble b-speaker" data-key="dia_p14_8" onclick="playAudioOrTTS('dia_p14_8', 'โอเค ช่วยซื้อเคเอฟซีที่โรงหนังให้เราหน่อยได้ไหม', 'B: Okay. Can you buy KFC at cinema for me?')">
+                <div class="speaker-avatar">🅱️ Person B</div>
+                <div class="bubble-content">
+                  <div class="bubble-en-main">Okay. Can you buy KFC at cinema <strong class="red-text">for</strong> me?</div>
+                  <div class="bubble-thai-trans">Okay. Khun séu KFC thîi roong-năng <strong class="red-text">hâi</strong> rao dâi mái?</div>
+                  <div class="bubble-thai-script">โอเค ช่วยซื้อ KFC ที่โรงหนังให้เราหน่อยได้ไหม?</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p14_8', 'B: Okay. Can you buy KFC at cinema for me?')">🎙️</button>
+                </div>
+              </div>
+
+              <div class="dialogue-bubble a-speaker" data-key="dia_p14_9" onclick="playAudioOrTTS('dia_p14_9', 'โอเคได้เลย', 'A: okay sure.')">
+                <div class="speaker-avatar">🅰️ Person A</div>
+                <div class="bubble-content">
+                  <div class="bubble-en-main">okay sure.</div>
+                  <div class="bubble-thai-trans">Okay dâi loey.</div>
+                  <div class="bubble-thai-script">โอเคได้เลย</div>
+                </div>
+                <div class="bubble-btn-group">
+                  <button class="bubble-speaker-btn">🔊</button>
+                  <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('dia_p14_9', 'A: okay sure.')">🎙️</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="page-number-tag">Page 14</div>
+        </article>
+
+        <!-- PAGE 15: LISTENING INTRO & NEW WORDS -->
+        <article class="page-card" id="page-15" data-page="15">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Listening Preparation</span>
+              <h2 class="page-title">Listening</h2>
+            </div>
+          </div>
+
+          <div class="page-content">
+            
+            <div class="new-words-card">
+              <div class="new-words-title">New word :</div>
+              
+              <div class="word-entry-box" data-key="new_word_wehlaa" onclick="playAudioOrTTS('new_word_wehlaa', 'เวลา, ผมไม่มีเวลาว่างเลย', 'weh-laa = Time. e.g. Phǒm mâi mee weh-laa wâang loey.')">
+                <div class="we-head">
+                  <span class="we-num">1.</span>
+                  <span class="we-trans">weh-laa</span>
+                  <span class="we-eq">=</span>
+                  <span class="we-en">Time</span>
+                  <span class="we-th">(เวลา)</span>
+                  <div class="v-btn-group">
+                    <button class="mini-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('new_word_wehlaa', 'weh-laa = Time (เวลา)')">🎙️</button>
+                  </div>
+                </div>
+                <div class="we-example">
+                  <strong>e.g.</strong> Phǒm mâi mee weh-laa wâang loey.
+                  <div class="we-ex-th">(ผมไม่มีเวลาว่างเลย - I don't have free time at all.)</div>
+                </div>
+              </div>
+
+              <div class="word-entry-box" data-key="new_word_thaam" onclick="playAudioOrTTS('new_word_thaam', 'ถาม, ผมชอบถามคุณครู', 'thăam = Ask. e.g. Phom chôop thăam khun kru.')">
+                <div class="we-head">
+                  <span class="we-num">2.</span>
+                  <span class="we-trans">thăam</span>
+                  <span class="we-eq">=</span>
+                  <span class="we-en">Ask</span>
+                  <span class="we-th">(ถาม)</span>
+                  <div class="v-btn-group">
+                    <button class="mini-audio-btn">🔊</button>
+                    <button class="rec-mini-btn" onclick="event.stopPropagation(); openVoiceStudio('new_word_thaam', 'thăam = Ask (ถาม)')">🎙️</button>
+                  </div>
+                </div>
+                <div class="we-example">
+                  <strong>e.g.</strong> Phom chôop thăam khun kru.
+                  <div class="we-ex-th">(ผมชอบถามคุณครู - I like asking the teacher.)</div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- ILLUSTRATION ROW -->
+            <div class="listening-illustrations-row">
+              <div class="illus-box flag-illus">
+                <div class="flag-pair">
+                  <span class="flag-emoji" title="UK / English">🇬🇧</span>
+                  <span class="illus-arrow">➔</span>
+                  <span class="flag-emoji" title="Thailand">🇹🇭</span>
+                </div>
+                <div class="illus-caption">Joe from England learning Thai!</div>
+              </div>
+
+              <div class="illus-box teacher-illus">
+                <div class="teacher-avatar">👨‍🏫</div>
+                <div class="illus-caption">Teacher (Khun Kru) in Classroom</div>
+              </div>
+            </div>
+
+            <div class="next-step-hint">
+              <span>Ready for the story on the next page?</span>
+              <button class="small-jump-btn" onclick="goToPage(16)">Go to Story &amp; Quiz ➔</button>
+            </div>
+
+          </div>
+          <div class="page-number-tag">Page 15</div>
+        </article>
+
+        <!-- PAGE 16: LISTENING PASSAGE & COMPREHENSION -->
+        <article class="page-card" id="page-16" data-page="16">
+          <div class="page-header-row">
+            <div class="page-title-group">
+              <span class="unit-tag">Listening &amp; Comprehension</span>
+              <h2 class="page-title">Listening</h2>
+            </div>
+            <div class="exercise-actions">
+              <button class="sound-all-btn" id="playStoryBtn" onclick="toggleStoryAudio()">▶️ Listen Story</button>
+              <button class="rec-mini-btn record-story-btn" onclick="openVoiceStudio('joe_listening_passage', 'Page 16: Joe Listening Passage Complete Story')" title="Record yourself reading the entire story">🎙️ Record Story</button>
+              <button class="outline-btn" onclick="toggleAnswers('p16')">👁️ Show Answers</button>
+            </div>
+          </div>
+
+          <div class="page-content">
+            
+            <!-- LISTENING PASSAGE -->
+            <div class="story-passage-card" id="storyPassage" data-key="joe_listening_passage">
+              <p class="passage-text">
+                Joe bpen nâk-riean. Khǒa maa-jaak pra-têd Ang-krit. Khǒa riean paa-săa Thai thîi roong-riean ABC. Khǒa phûut paa-săa Thai dâi nid-nòi. Khǒa chôob <span class="highlight-vocab">thăam</span> khun kru nai hông riean. Thîi roong-riean, Joe riean nàk phráw khǒa riean phûut ,aàn, kĭean paa-săa Thai dtàe Joe mee <span class="highlight-vocab">weh-laa</span> wâang bpaii tiêao gàb phûean. Joe chôop riean paa-săa Thai láe chôop pra-têd Thai mâk.
+              </p>
+              <div class="passage-translation-toggle">
+                <button class="text-link-btn" onclick="toggleStoryTranslation()">[Toggle English Translation]</button>
+                <div class="story-en-trans hidden" id="storyEnTrans">
+                  Joe is a student. He comes from England. He studies Thai language at ABC school. He can speak a little Thai. He likes asking the teacher in class. At school, Joe studies hard because he learns speaking, reading, and writing Thai, but Joe still has free time to travel with friends. Joe really likes studying Thai and loves Thailand very much.
+                </div>
+              </div>
+            </div>
+
+            <!-- COMPREHENSION QUESTIONS -->
+            <div class="comprehension-section">
+              <div class="comp-header">Question</div>
+              
+              <div class="quiz-fill-list" id="p16-list">
+                
+                <div class="quiz-row">
+                  <div class="q-num">1.</div>
+                  <div class="q-text">What country does Joe come from?</div>
+                  <div class="q-input-wrap">
+                    <input type="text" class="interactive-input" placeholder="Answer...">
+                    <span class="answer-badge hidden p16-ans">England (Pra-têd Ang-krit / ประเทศอังกฤษ)</span>
+                  </div>
+                </div>
+
+                <div class="quiz-row">
+                  <div class="q-num">2.</div>
+                  <div class="q-text"><strong>Where</strong> does he learn Thai?</div>
+                  <div class="q-input-wrap">
+                    <input type="text" class="interactive-input" placeholder="Answer...">
+                    <span class="answer-badge hidden p16-ans">At ABC school (Thîi roong-riean ABC / ที่โรงเรียน ABC)</span>
+                  </div>
+                </div>
+
+                <div class="quiz-row">
+                  <div class="q-num">3.</div>
+                  <div class="q-text">Can Joe speak Thai?</div>
+                  <div class="q-input-wrap">
+                    <input type="text" class="interactive-input" placeholder="Answer...">
+                    <span class="answer-badge hidden p16-ans">Yes, a little (Phûut dâi nid-nòi / พูดได้นิดหน่อย)</span>
+                  </div>
+                </div>
+
+                <div class="quiz-row">
+                  <div class="q-num">4.</div>
+                  <div class="q-text">How is Joe at school?</div>
+                  <div class="q-input-wrap">
+                    <input type="text" class="interactive-input" placeholder="Answer...">
+                    <span class="answer-badge hidden p16-ans">He studies hard & likes asking teacher (Riean nàk & chôop thăam)</span>
+                  </div>
+                </div>
+
+                <div class="quiz-row">
+                  <div class="q-num">5.</div>
+                  <div class="q-text">Does Joe like Thai language?</div>
+                  <div class="q-input-wrap">
+                    <input type="text" class="interactive-input" placeholder="Answer...">
+                    <span class="answer-badge hidden p16-ans">Yes, he likes it very much (Chôop mâk / ชอบมาก)</span>
+                  </div>
+                </div>
+
+                <div class="quiz-row">
+                  <div class="q-num">6.</div>
+                  <div class="q-text">Why Joe study hard?</div>
+                  <div class="q-input-wrap">
+                    <input type="text" class="interactive-input" placeholder="Answer...">
+                    <span class="answer-badge hidden p16-ans">Because he learns speaking, reading & writing Thai</span>
+                  </div>
+                </div>
+
+                <div class="quiz-row">
+                  <div class="q-num">7.</div>
+                  <div class="q-text"><strong>Who</strong> does Joe go travel with?</div>
+                  <div class="q-input-wrap">
+                    <input type="text" class="interactive-input" placeholder="Answer...">
+                    <span class="answer-badge hidden p16-ans">With his friends (Gàb phûean / กับเพื่อน)</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <div class="page-number-tag">Page 16 • Complete</div>
+        </article>
+
+      </div> <!-- /book-wrapper -->
+    </div> <!-- /book-viewport -->
+
+    <!-- RIGHT NAVIGATION TRIGGER ARROW -->
+    <button id="nextBtn" class="nav-arrow right" aria-label="Next Page" title="Next (Right Arrow Key)">
+      <div class="arrow-circle">❯</div>
+    </button>
+
+  </main>
+
+  <!-- BOTTOM CONTROL BAR -->
+  <footer class="app-footer">
+    <div class="footer-left">
+      <button class="footer-btn" onclick="goToPage(1)" title="Go to First Page">⏮️ First</button>
+      <button class="footer-btn" id="prevBtnBottom" title="Previous Page">◀️ Prev</button>
+    </div>
+
+    <div class="footer-center">
+      <div class="slider-container">
+        <input type="range" id="pageSlider" min="1" max="16" value="1" step="1">
+      </div>
+      <div class="page-jump-box">
+        <span>Go to:</span>
+        <input type="number" id="jumpInput" min="1" max="16" value="1">
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <button class="footer-btn" id="nextBtnBottom" title="Next Page">Next ▶️</button>
+      <button class="footer-btn" onclick="goToPage(16)" title="Go to Last Page">Last ⏭️</button>
+    </div>
+  </footer>
+
+  <!-- TABLE OF CONTENTS DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="toc-drawer" id="tocDrawer">
+    <div class="drawer-header">
+      <h3>📚 Table of Contents</h3>
+      <button class="close-drawer-btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <div class="drawer-content">
+      <div class="toc-grid" id="tocGrid">
+        <!-- Generated Dynamically via JavaScript -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- VOICE STUDIO MODAL -->
+  <div class="voice-modal-overlay" id="voiceModalOverlay">
+    <div class="voice-modal-card" id="voiceModalCard">
+      <div class="vm-header">
+        <div class="vm-title-group">
+          <span class="vm-badge">VOICE STUDIO</span>
+          <h3 id="vmTargetLabel">Record Your Own Audio</h3>
+        </div>
+        <button class="vm-close-btn" id="closeVoiceModalBtn">✕</button>
+      </div>
+
+      <div class="vm-body">
+        <div class="vm-target-box">
+          <span class="vm-target-sub">Target Phrase / Word:</span>
+          <div class="vm-target-phrase" id="vmPhraseDisplay">Select an item to record</div>
+        </div>
+
+        <!-- Waveform Visualizer & Status -->
+        <div class="recorder-panel">
+          <canvas id="audioVisualizer" width="340" height="70"></canvas>
+          <div class="rec-timer-badge" id="recTimerBadge">00:00</div>
+          <div class="rec-status-text" id="recStatusText">Click "Record Voice" to start with your microphone</div>
+        </div>
+
+        <!-- Recorder Controls -->
+        <div class="vm-controls-row">
+          <button class="vm-action-btn record" id="startRecBtn">
+            <span class="rec-pulse-icon">●</span>
+            <span id="startRecBtnText">Record Voice</span>
+          </button>
+          
+          <button class="vm-action-btn play" id="playRecBtn" disabled>
+            <span>▶️ Play Recording</span>
+          </button>
+
+          <button class="vm-action-btn reset" id="clearRecBtn" disabled>
+            <span>🗑️ Clear</span>
+          </button>
+        </div>
+
+        <!-- File Upload Alternative -->
+        <div class="vm-upload-section">
+          <span class="vm-upload-label">Or upload an audio file (.mp3, .wav, .m4a):</span>
+          <input type="file" id="audioFileInput" accept="audio/*" class="audio-file-input">
+        </div>
+
+        <!-- Saved Audio Items Manager -->
+        <div class="vm-custom-list-card">
+          <div class="vm-custom-head">
+            <span>Your Custom Audio Library (<span id="customAudioCount">0</span> items)</span>
+            <button class="clear-all-audio-btn" id="clearAllAudioBtn">Clear All</button>
+          </div>
+          <div class="vm-custom-items" id="vmCustomItems">
+            <!-- Custom items listed here -->
+          </div>
+        </div>
+
+      </div>
+
+      <div class="vm-footer">
+        <button class="vm-done-btn" id="doneVoiceModalBtn">Done &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script src="app.js"></script>
+</body>
+</html>
